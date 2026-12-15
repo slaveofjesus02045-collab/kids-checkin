@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>초등부 출석</title><meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#3b2a1a;--bg:#fff7e8}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;font-family:"Gowun Dodum",-apple-system,"Apple SD Gothic Neo",sans-serif;color:var(--ink);
+  background:var(--bg) radial-gradient(circle at 10% 8%,#ffe0ef 0 80px,transparent 81px),radial-gradient(circle at 92% 14%,#d9f0ff 0 110px,transparent 111px),radial-gradient(circle at 85% 92%,#e3ffd9 0 90px,transparent 91px);}
+.top{padding:26px 20px 8px;text-align:center}
+.top .hi{font-family:Jua,sans-serif;font-size:34px;margin:0;letter-spacing:-.5px}
+.top .hi span{display:inline-block;animation:bob 2.4s ease-in-out infinite}
+.top .hi span:nth-child(2){animation-delay:.2s}.top .hi span:nth-child(3){animation-delay:.4s}
+.top p{margin:6px 0 0;font-size:17px;opacity:.75}
+.clock{font-family:Jua;font-size:15px;background:#fff;border-radius:99px;display:inline-block;padding:4px 14px;margin-top:10px;box-shadow:0 3px 0 #0001}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.step{font-family:Jua;font-size:20px;margin:18px 20px 10px}
+.bans{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;padding:0 16px}
+.ban{border:0;border-radius:24px;padding:20px 10px 16px;font-family:Jua;font-size:24px;color:#fff;cursor:pointer;
+  box-shadow:0 6px 0 rgba(0,0,0,.18);transition:transform .12s}
+.ban small{display:block;font-family:"Gowun Dodum";font-size:14px;opacity:.9;margin-top:4px}
+.ban .em{font-size:34px;display:block;margin-bottom:4px}
+.ban:active,.kid:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.head2{display:flex;align-items:center;gap:10px;margin:18px 16px 10px}
+.back{border:0;background:#fff;border-radius:99px;padding:10px 16px;font-family:Jua;font-size:17px;box-shadow:0 3px 0 #0002}
+.head2 h2{font-family:Jua;font-size:26px;margin:0;padding:6px 18px;border-radius:99px;color:#fff}
+.kids{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px;padding:0 16px 40px}
+.kid{border:0;border-radius:22px;background:#fff;padding:22px 8px;font-family:Jua;font-size:27px;color:var(--ink);cursor:pointer;
+  box-shadow:0 6px 0 var(--c,#ffb627);border:3px solid var(--c,#ffb627);transition:transform .12s}
+.kid .face{display:block;font-size:30px;margin-bottom:6px}
+.veil{position:fixed;inset:0;background:rgba(59,42,26,.45);display:none;align-items:center;justify-content:center;padding:20px;z-index:5}
+.card{background:#fff;border-radius:30px;padding:28px 22px;width:100%;max-width:380px;text-align:center;box-shadow:0 10px 0 #0002;animation:pop .25s ease-out}
+@keyframes pop{from{transform:scale(.8);opacity:0}}
+.card h2{font-family:Jua;font-size:30px;margin:6px 0 4px}
+.card p{font-size:18px;margin:0 0 20px}
+.row{display:flex;gap:12px}
+.row button{flex:1;border:0;border-radius:18px;padding:16px;font-family:Jua;font-size:22px;box-shadow:0 5px 0 #0002}
+.yes{background:#2ec27e;color:#fff}.no{background:#eee}
+.done{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:6;color:#fff;
+  background:linear-gradient(160deg,#d6336c,#e8590c 55%,#2b8a3e)}
+.done .big{font-family:Jua;font-size:46px;line-height:1.2;padding:0 16px;text-shadow:0 4px 0 #0002}
+.done .sub{font-size:24px;font-weight:700;margin-top:10px;text-shadow:0 2px 0 #0003}
+.done.err{background:linear-gradient(160deg,#c92a2a,#d9480f)}
+.star{position:fixed;font-size:28px;pointer-events:none;z-index:7;animation:fly 1.2s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--x),var(--y)) rotate(360deg);opacity:0}}
+.newbtn{display:block;margin:18px 16px 30px;width:calc(100% - 32px);border:3px dashed #2b8a3e;background:#ebfbee;color:#1b5e2b;border-radius:24px;padding:18px;font-family:Jua;font-size:24px}
+.form{padding:0 18px 40px}.form label{display:block;font-family:Jua;font-size:19px;margin:16px 0 6px}
+.form input{width:100%;font-size:22px;padding:14px;border-radius:16px;border:3px solid #ddd;font-family:inherit}
+.form input:focus{outline:0;border-color:#2b8a3e}
+.grades{display:flex;flex-wrap:wrap;gap:8px}.grades button{flex:1;min-width:70px;border:3px solid #2b8a3e;background:#fff;border-radius:14px;padding:12px 4px;font-family:Jua;font-size:19px;color:#1b5e2b}
+.grades button.on{background:#2b8a3e;color:#fff}
+.ck{display:flex;gap:10px;align-items:flex-start;font-size:15px;margin-top:12px}.ck input{width:22px;height:22px;flex:none}
+.go{width:100%;margin-top:22px;border:0;border-radius:20px;padding:18px;background:#2b8a3e;color:#fff;font-family:Jua;font-size:24px;box-shadow:0 6px 0 #1b5e2b}
+.wait{font-family:Jua;font-size:22px;text-align:center;margin-top:40px}
+</style></head><body>
+<div class="top"><h1 class="hi"><span>안</span><span>녕</span><span>!</span> 🙌</h1><p>대광교회 초등부에 온 걸 환영해</p><div class="clock" id="clock"></div></div>
+<div id="screen"><div class="wait">명단 불러오는 중… 🐣</div></div>
+<div class="veil" id="veil"><div class="card"><div style="font-size:48px" id="cface">😊</div><h2 id="cname"></h2><p>이 이름이 맞아?</p>
+  <div class="row"><button class="no" onclick="closeAsk()">아니야</button><button class="yes" onclick="send()">맞아! 출석</button></div></div></div>
+<div class="done" id="done"><div class="big" id="dbig"></div><div class="sub" id="dsub"></div></div>
+<script>
+var API='https://script.google.com/macros/s/AKfycbyYfCi1Bd8rSickoNGBnSGNxHvJoMQB9DpTWZxTxkd5DWH32Tqm-X6u0M5I5yO_S2Xs1g/exec';
+/* 구글 화면과 같은 코드가 돌도록 google.script.run 흉내 */
+function call_(params,ok,fail){var u=API+'?'+Object.keys(params).map(function(k){return k+'='+encodeURIComponent(params[k])}).join('&');
+  fetch(u).then(function(r){return r.json()}).then(ok,fail||function(){})}
+var google={script:{get run(){var ok,fail,o={withSuccessHandler:function(f){ok=f;return o},withFailureHandler:function(f){fail=f;return o},
+  getRoster:function(){call_({api:'roster'},ok,fail)},checkIn:function(row){call_({api:'in',row:row},ok,fail)},
+  newFriend:function(n,g){call_({api:'nf',name:n,grade:g},ok,fail)}};return o}}};
+</script>
+<script>
+var R=[],cur='',pick=null;
+var COLORS=['#e64980','#e8590c','#0c8599','#1c7ed6','#7048e8','#c2255c','#2b8a3e','#5f3dc4','#d9480f'];
+var EMO=['🦁','🐰','🐻','🐬','🦄','🐥','🐢','🦊','🐳'];
+var FACES=['😊','😄','🤗','😎','🥳','😺','🌟','🍀'];
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function bans(){var b=[];R.forEach(function(x){if(x.ban!=='새친구'&&b.indexOf(x.ban)<0)b.push(x.ban)});return b}
+function tick(){var n=new Date();document.getElementById('clock').textContent='⏰ '+(n.getMonth()+1)+'월 '+n.getDate()+'일 '+n.getHours()+':'+String(n.getMinutes()).padStart(2,'0')}
+setInterval(tick,10000);tick();
+function home(){cur='';var b=bans();document.getElementById('screen').innerHTML='<div class="step">① 우리 반을 눌러 줘</div><div class="bans">'+
+  b.map(function(x,i){var n=R.filter(function(k){return k.ban==x}).length;return '<button class="ban" style="background:'+COLORS[i%COLORS.length]+'" data-i="'+i+'"><span class="em">'+EMO[i%EMO.length]+'</span>'+esc(x)+'<small>'+n+'명</small></button>'}).join('')+'</div><button class="newbtn" id="nf">🌱 처음 왔어요! (새친구)</button>';
+  document.getElementById('nf').onclick=friend;
+  Array.prototype.forEach.call(document.querySelectorAll('.ban'),function(el){el.onclick=function(){open(+el.getAttribute('data-i'))}})}
+function open(i){var b=bans()[i];cur=b;var c=COLORS[i%COLORS.length];var kids=R.filter(function(k){return k.ban==b});
+  document.getElementById('screen').innerHTML='<div class="head2"><button class="back" id="back">← 반 다시 고르기</button><h2 style="background:'+c+'">'+EMO[i%EMO.length]+' '+esc(b)+'</h2></div><div class="step">② 내 이름을 눌러 줘</div><div class="kids">'+
+  kids.map(function(k,j){return '<button class="kid" style="--c:'+c+'" data-r="'+k.row+'" data-n="'+esc(k.name)+'"><span class="face">'+FACES[j%FACES.length]+'</span>'+esc(k.name)+'</button>'}).join('')+'</div>';
+  document.getElementById('back').onclick=home;
+  Array.prototype.forEach.call(document.querySelectorAll('.kid'),function(el){el.onclick=function(){ask(+el.getAttribute('data-r'),el.getAttribute('data-n'),el.querySelector('.face').textContent)}});scrollTo(0,0)}
+function ask(row,name,face){pick={row:row,name:name};document.getElementById('cname').textContent=name;document.getElementById('cface').textContent=face;document.getElementById('veil').style.display='flex'}
+function closeAsk(){document.getElementById('veil').style.display='none';pick=null}
+function burst(){var s=['⭐','🌟','✨','💛','🎉'];for(var i=0;i<26;i++){var e=document.createElement('div');e.className='star';e.textContent=s[i%s.length];
+  e.style.left='50%';e.style.top='45%';var a=Math.random()*Math.PI*2,d=120+Math.random()*220;e.style.setProperty('--x',Math.cos(a)*d+'px');e.style.setProperty('--y',Math.sin(a)*d+'px');
+  document.body.appendChild(e);setTimeout(function(x){return function(){x.remove()}}(e),1300)}}
+function show(ok,big,sub){var d=document.getElementById('done');d.className='done'+(ok?'':' err');document.getElementById('dbig').textContent=big;document.getElementById('dsub').textContent=sub;d.style.display='flex';
+  if(ok)burst();setTimeout(function(){d.style.display='none';home()},ok?3200:3500)}
+function send(){if(!pick)return;var p=pick;closeAsk();show(true,'잠깐만~ ⏳','');document.getElementById('done').className='done';
+  google.script.run.withSuccessHandler(function(r){if(!r.ok){show(false,'앗! 😥',r.msg);return}
+    if(r.again)show(true,p.name+' 🙌',r.msg);else show(true,p.name+'아, 반가워! 🎉','출석 완료 '+(r.msg.split(' ').pop()))})
+  .withFailureHandler(function(){show(false,'앗! 😥','선생님께 말해 줘')}).checkIn(p.row)}
+var grade='';
+function friend(){grade='';document.getElementById('screen').innerHTML='<div class="head2"><button class="back" id="back">← 처음으로</button><h2 style="background:#2b8a3e">🌱 새친구 환영해!</h2></div><div class="form">'+
+ '<label>내 이름</label><input id="fn" maxlength="10" placeholder="예) 김하늘" autocomplete="off">'+
+ '<label>몇 학년이야?</label><div class="grades">'+['4학년','5학년','6학년','기타'].map(function(g){return '<button data-g="'+g+'">'+g+'</button>'}).join('')+'</div>'+
+ '<button class="go" id="fgo">출석하기 🎉</button></div>';
+ document.getElementById('back').onclick=home;
+ Array.prototype.forEach.call(document.querySelectorAll('.grades button'),function(b){b.onclick=function(){grade=b.getAttribute('data-g');Array.prototype.forEach.call(document.querySelectorAll('.grades button'),function(x){x.className=x===b?'on':''})}});
+ document.getElementById('fgo').onclick=function(){var n=document.getElementById('fn').value.trim();if(!n){show(false,'이름을 적어 줘 ✏️','');return}
+  show(true,'잠깐만~ ⏳','');
+  google.script.run.withSuccessHandler(function(r){if(!r.ok){show(false,'앗! 😥',r.msg);return}show(true,n+'아, 처음 온 걸 환영해! 🌱','출석 완료 '+(r.msg.split(' ').pop()));google.script.run.withSuccessHandler(function(x){R=x}).getRoster()})
+  .withFailureHandler(function(){show(false,'앗! 😥','선생님께 말해 줘')}).newFriend(n,grade,'',false)};
+ scrollTo(0,0)}
+google.script.run.withSuccessHandler(function(r){R=r;home()}).withFailureHandler(function(){document.getElementById('screen').innerHTML='<div class="wait">명단을 못 불러왔어요 😥 선생님께 말해 줘</div>'}).getRoster();
+</script></body></html>
