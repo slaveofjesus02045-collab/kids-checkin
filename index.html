@@ -43,7 +43,9 @@ body{margin:0;min-height:100vh;font-family:"Gowun Dodum",-apple-system,"Apple SD
 .done.err{background:linear-gradient(160deg,#c92a2a,#d9480f)}
 .star{position:fixed;font-size:28px;pointer-events:none;z-index:7;animation:fly 1.2s ease-out forwards}
 @keyframes fly{to{transform:translate(var(--x),var(--y)) rotate(360deg);opacity:0}}
-.newbtn{display:block;margin:18px 16px 30px;width:calc(100% - 32px);border:3px dashed #2b8a3e;background:#ebfbee;color:#1b5e2b;border-radius:24px;padding:18px;font-family:Jua;font-size:24px}
+.newbtn{display:flex;align-items:center;justify-content:center;gap:10px;margin:22px 16px 34px;width:calc(100% - 32px);border:0;background:#2b8a3e;color:#fff;border-radius:24px;padding:20px;font-family:Jua;font-size:25px;cursor:pointer;box-shadow:0 6px 0 #1b5e2b;transition:transform .12s}
+.newbtn:active{transform:translateY(4px);box-shadow:0 2px 0 #1b5e2b}
+.newbtn .arr{font-size:22px;opacity:.9}
 .form{padding:0 18px 40px}.form label{display:block;font-family:Jua;font-size:19px;margin:16px 0 6px}
 .form input{width:100%;font-size:22px;padding:14px;border-radius:16px;border:3px solid #ddd;font-family:inherit}
 .form input:focus{outline:0;border-color:#2b8a3e}
@@ -60,7 +62,6 @@ body{margin:0;min-height:100vh;font-family:"Gowun Dodum",-apple-system,"Apple SD
 <div class="done" id="done"><div class="big" id="dbig"></div><div class="sub" id="dsub"></div></div>
 <script>
 var API='https://script.google.com/macros/s/AKfycbyYfCi1Bd8rSickoNGBnSGNxHvJoMQB9DpTWZxTxkd5DWH32Tqm-X6u0M5I5yO_S2Xs1g/exec';
-/* 구글 화면과 같은 코드가 돌도록 google.script.run 흉내 */
 function call_(params,ok,fail){var u=API+'?'+Object.keys(params).map(function(k){return k+'='+encodeURIComponent(params[k])}).join('&');
   fetch(u).then(function(r){return r.json()}).then(ok,fail||function(){})}
 var google={script:{get run(){var ok,fail,o={withSuccessHandler:function(f){ok=f;return o},withFailureHandler:function(f){fail=f;return o},
@@ -77,7 +78,7 @@ function bans(){var b=[];R.forEach(function(x){if(x.ban!=='새친구'&&b.indexOf
 function tick(){var n=new Date();document.getElementById('clock').textContent='⏰ '+(n.getMonth()+1)+'월 '+n.getDate()+'일 '+n.getHours()+':'+String(n.getMinutes()).padStart(2,'0')}
 setInterval(tick,10000);tick();
 function home(){cur='';var b=bans();document.getElementById('screen').innerHTML='<div class="step">① 우리 반을 눌러 줘</div><div class="bans">'+
-  b.map(function(x,i){var n=R.filter(function(k){return k.ban==x}).length;return '<button class="ban" style="background:'+COLORS[i%COLORS.length]+'" data-i="'+i+'"><span class="em">'+EMO[i%EMO.length]+'</span>'+esc(x)+'<small>'+n+'명</small></button>'}).join('')+'</div><button class="newbtn" id="nf">🌱 처음 왔어요! (새친구)</button>';
+  b.map(function(x,i){var n=R.filter(function(k){return k.ban==x}).length;return '<button class="ban" style="background:'+COLORS[i%COLORS.length]+'" data-i="'+i+'"><span class="em">'+EMO[i%EMO.length]+'</span>'+esc(x)+'<small>'+n+'명</small></button>'}).join('')+'</div><button class="newbtn" id="nf">🌱 처음 왔어요 (새친구) <span class="arr">›</span></button>';
   document.getElementById('nf').onclick=friend;
   Array.prototype.forEach.call(document.querySelectorAll('.ban'),function(el){el.onclick=function(){open(+el.getAttribute('data-i'))}})}
 function open(i){var b=bans()[i];cur=b;var c=COLORS[i%COLORS.length];var kids=R.filter(function(k){return k.ban==b});
